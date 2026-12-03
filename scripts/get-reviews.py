@@ -255,8 +255,7 @@ def _parse_editor_search_started_at(events):
     seeking_editor_events = [
         event.get("createdAt")
         for event in events
-        if event
-        and (event.get("label") or {}).get("name") == "0/seeking-editor"
+        if event and (event.get("label") or {}).get("name") == "0/seeking-editor"
     ]
     return max(seeking_editor_events, default=None)
 
@@ -400,7 +399,7 @@ def main():
             for labels, status in zip(df["labels"], df["status"])
         ]
         df["joss_status"] = df["labels"].apply(set_joss_status)
-        df = attach_last_comments(df)
+        df = attach_review_activity(df)
 
         # Save csv file
         os.makedirs("data", exist_ok=True)
